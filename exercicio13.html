@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Separar Letras e Números</title>
+</head>
+<body>
+    <p>Digite</p>
+    <input type="text" id="entrada" oninput="verificarValor()">
+
+    <P> LETRAS </P>
+    <input type="text" id="campoLetras" readonly>
+
+    <P>NUMEROS</P>
+    <input type="text" id="campoNumeros" readonly>
+
+<script>
+function verificarValor() {
+    let valor = document.getElementById("entrada").value;
+
+    // Se for número (e não vazio)
+    if (!isNaN(valor) && valor.trim() !== "") {
+        document.getElementById("campoNumeros").value = valor;
+        document.getElementById("campoLetras").value = "";
+    } 
+    // Se for letra
+    else if (/^[a-zA-Z]+$/.test(valor)) {
+        document.getElementById("campoLetras").value = valor;
+        document.getElementById("campoNumeros").value = "";
+    } 
+    // Caso não seja nem letra nem número
+    else {
+        document.getElementById("campoLetras").value = "";
+        document.getElementById("campoNumeros").value = "";
+    }
+}
+</script>
+</body>
+</html>
